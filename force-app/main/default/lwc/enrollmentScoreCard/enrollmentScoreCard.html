@@ -1,0 +1,84 @@
+<template>
+    <lightning-card title="Enrollment Score" icon-name="custom:custom14">
+
+        <!-- Loading state -->
+        <template lwc:if={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Loading score..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template lwc:elseif={hasError}>
+            <div class="slds-p-around_medium">
+                <lightning-icon
+                    icon-name="utility:error"
+                    variant="error"
+                    size="small"
+                    class="slds-m-right_x-small">
+                </lightning-icon>
+                <span class="slds-text-color_error">{errorMessage}</span>
+            </div>
+        </template>
+
+        <!-- No data state -->
+        <template lwc:elseif={hasNoScore}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <lightning-icon
+                    icon-name="utility:info"
+                    size="medium"
+                    class="slds-m-bottom_small">
+                </lightning-icon>
+                <p class="slds-text-body_regular slds-text-color_weak">
+                    No enrollment score available yet.
+                </p>
+            </div>
+        </template>
+
+        <!-- Data state -->
+        <template lwc:elseif={scoreData}>
+            <div class="slds-p-around_medium">
+
+                <!-- Score + Priority Badge row -->
+                <div class="score-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                    <!-- Large score number -->
+                    <div class="score-number slds-text-heading_large">{scoreData.score}</div>
+
+                    <!-- Priority badge -->
+                    <span class={priorityBadgeClass}>{scoreData.priority}</span>
+                </div>
+
+                <!-- Detail rows -->
+                <dl class="slds-dl_horizontal">
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                        Recommended Action
+                    </dt>
+                    <dd class="slds-dl_horizontal__detail">
+                        {scoreData.recommendedAction}
+                    </dd>
+
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                        Source
+                    </dt>
+                    <dd class="slds-dl_horizontal__detail">
+                        {scoreData.sourceSystem}
+                    </dd>
+
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">
+                        Scored At
+                    </dt>
+                    <dd class="slds-dl_horizontal__detail">
+                        <lightning-formatted-date-time
+                            value={scoreData.scoredAt}
+                            year="numeric"
+                            month="short"
+                            day="2-digit"
+                            hour="2-digit"
+                            minute="2-digit">
+                        </lightning-formatted-date-time>
+                    </dd>
+                </dl>
+            </div>
+        </template>
+    </lightning-card>
+</template>

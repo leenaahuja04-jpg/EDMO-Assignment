@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recommended_Action__c</fullName>
+    <label>Recommended Action</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Schedule Call</fullName>
+                <default>false</default>
+                <label>Schedule Call</label>
+            </value>
+            <value>
+                <fullName>Send Info Pack</fullName>
+                <default>false</default>
+                <label>Send Info Pack</label>
+            </value>
+            <value>
+                <fullName>Assign Counselor</fullName>
+                <default>false</default>
+                <label>Assign Counselor</label>
+            </value>
+            <value>
+                <fullName>Mark Hot Lead</fullName>
+                <default>false</default>
+                <label>Mark Hot Lead</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
